@@ -1,0 +1,69 @@
+import { Link } from 'react-router-dom';
+import React from "react";
+// material-ui
+import { useTheme } from '@mui/material/styles';
+import { Box, Button, Grid, Divider, Typography, useMediaQuery} from '@mui/material';
+// import OtpInput from 'react-otp-input';
+// import verifyOtp from 'hooks/useAuth';
+// project import
+// import useAuth from 'hooks/useAuth';
+import AnimateButton from 'components/@extended/AnimateButton';
+import AuthWrapper from 'sections/auth/AuthWrapper';
+// import verifyOtp from 'hooks/useAuth';
+// ================================|| CHECK MAIL ||================================ //
+
+const CheckMail = () => {
+  const theme = useTheme();
+
+  // const {verifyOtp } = useAuth();
+  const matchDownSM = useMediaQuery(theme.breakpoints.down('sm'));
+
+ 
+
+  // const { isLoggedIn } = useAuth();
+  
+
+
+  return (
+    <AuthWrapper>
+      <Grid container spacing={3}>
+        <Grid item xs={12}>
+          <Box sx={{ mb: { xs: -0.5, sm: 0.5 } }}>
+            <Typography variant="h3">Hi, Check Your Phone</Typography>
+            <Typography color="secondary" sx={{ mb: 0.5, mt: 1.25 }}>
+              We have sent a six digit otp on your registered mobile number
+            </Typography>
+          </Box>
+        </Grid>
+        <Grid item xs={12}>
+          <AnimateButton>
+            <Button
+              component={Link}
+              // to={isLoggedIn ? '/auth/login' : '/login'}
+              disableElevation
+              fullWidth
+              size="large"
+              type="submit"
+              variant="contained"
+              color="primary"
+             
+            
+            >
+              VerifyOTP
+            </Button>
+           
+          </AnimateButton>
+        
+        </Grid>
+        <Grid item xs={12}>
+          <Divider>
+            <Typography variant={matchDownSM ? 'subtitle1' : 'h5'}>Sign up with</Typography>
+          </Divider>
+        </Grid>
+      </Grid>
+      
+    </AuthWrapper>
+  );
+};
+
+export default CheckMail;

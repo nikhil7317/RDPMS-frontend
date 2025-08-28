@@ -1,0 +1,14 @@
+.container {
+    position: relative;
+  }
+  
+  .vertical-line {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    border-left: 1px solid black; /* Adjust the border color and thickness as needed */
+    height: 100%; /* Adjust the height of the vertical line as needed */
+    margin: 20px; /* Adjust the margin as needed */
+  }
+  
